@@ -5,7 +5,9 @@ Fill this in as you go. The grader reads the boxes and the proof section; the wo
 
 ### Proof
 <!-- courseauto:proof -->
-<!-- Drag your graph image here and explain it: what differs, and why (the cause, not just the symptom). Explain every difference you see. -->
+<!-- Drag your graph image here and explain it: what differs, and why (the cause, not just the symptom). Explain every difference you see.
+Your proof will be read against these questions:
+1. Does the PR contain only the indexer change (Indexer.java and the binding)? 2. Do the commit messages say what each commit does? 3. Did the review comments point at specific lines? -->
 
 ### AI use
 <!-- courseauto:ai -->
