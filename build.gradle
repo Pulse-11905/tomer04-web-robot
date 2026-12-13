@@ -55,7 +55,7 @@ repositories {
     if (!gradle.ext.courseWorldFromSource) {
         def m = file('.github/workflows/grade.yml').exists() ?
                 (file('.github/workflows/grade.yml').text =~ /course-repo:\s*([\w.-]+)\/([\w.-]+)/) : null
-        if (m && m.find() && m.group(1) != 'COURSE_ORG') {
+        if (m != null && m.find() && m.group(1) != 'COURSE_ORG') {
             maven {
                 name = 'courseMaven'
                 url = "https://${m.group(1).toLowerCase()}.github.io/${m.group(2)}/maven"
@@ -192,8 +192,8 @@ spotless {
 // ---------------------------------------------------------------------------------------------
 // Run a chapter's public scenarios on your own computer, exactly like the grader on a push:
 //
-//     ./gradlew courseGrade -Pchapter=1.1            (results, graphs, logs in build/course/results)
-//     ./gradlew courseScenario -Pchapter=1.1 -Pscenario=deploy     (one scenario)
+//     .\gradlew.bat courseGrade "-Pchapter=0.1"                    (Windows PowerShell; results, graphs, logs in build/course/results)
+//     .\gradlew.bat courseScenario "-Pchapter=1.1" -Pscenario=deploy  (one scenario; on macOS/Linux use ./gradlew)
 //
 // It runs a second Gradle build of this project with the course's init script, from a course
 // checkout: -PcourseDir, COURSE_DIR, ./.course or ../course. If there is none, it clones the
@@ -213,7 +213,7 @@ if (!gradle.startParameter.initScripts.any { it.name == 'course-init.gradle' }) 
         }
         def wf = file('.github/workflows/grade.yml')
         def m = wf.exists() ? (wf.text =~ /course-repo:\s*([\w.-]+\/[\w.-]+)\s*,\s*course-ref:\s*([\w.\/-]+)/) : null
-        if (!m || !m.find() || m.group(1).startsWith('COURSE_ORG')) {
+        if (m == null || !m.find() || m.group(1).startsWith('COURSE_ORG')) {
             throw new GradleException('No course checkout found. Clone the course repo next to this one ' +
                     '(../course) or pass -PcourseDir=<path>.')
         }
